@@ -4,67 +4,126 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Le Poems</title>
+  <meta name="description" content="A firelit library of drawn poems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Paper grain overlay -->
-  <svg class="grain" aria-hidden="true">
-    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" /></filter>
-    <rect width="100%" height="100%" filter="url(#noise)" />
-  </svg>
+  <div class="site" id="site">
+    <header class="topbar">
+      <a class="brand" href="./">Le Poems</a>
+      <nav aria-label="Main">
+        <a href="#room">[ shelves ]</a>
+        <a href="#">[ about ]</a>
+      </nav>
+    </header>
 
-  <main class="stage" id="stage">
-    <!-- SCENE 0: title card -->
-    <section class="scene intro" id="intro">
-      <p class="eyebrow">[ tagline ]</p>
-      <h1 class="title" id="title">Le Poems</h1>
-      <p class="byline">[ author ]</p>
-      <button class="play-btn" id="startBtn" aria-label="Play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-        <span>Play</span>
-      </button>
-    </section>
+    <main>
+      <h1 class="sr-only">Le Poems</h1>
 
-    <!-- SCENE 1: the drawing + poem -->
-    <section class="scene film" id="film" aria-live="polite">
-      <svg class="art" id="art" viewBox="0 0 800 500" aria-hidden="true">
-        <!-- PLACEHOLDER: replace this frame with your own drawing.
-             Put each set of strokes in <g class="ink" data-part="name">
-             and use that name as "draw" in main.js -->
-        <g class="ink" data-part="frame">
-          <path d="M60,40 L740,40 L740,460 L60,460 Z" class="thin" />
-          <path d="M60,40 L740,460" class="thin" />
-          <path d="M740,40 L60,460" class="thin" />
-        </g>
-        <text class="placeholder-label" x="400" y="258" text-anchor="middle">[ drawing goes here ]</text>
-      </svg>
+      <!-- THE ROOM -->
+      <div class="room-wrap">
+        <svg class="room" id="room" viewBox="0 0 680 440" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="roomTitle" aria-describedby="roomDesc">
+          <title id="roomTitle">The library</title>
+          <desc id="roomDesc">A dark room lit by a fireplace, with bookshelves on both sides. Poem books are the brighter spines with gold bands.</desc>
 
-      <div class="poem" id="poem"></div>
+          <rect width="680" height="440" fill="#15100d" />
+          <g class="glow"><circle cx="340" cy="340" r="300" fill="#f2a24b" opacity=".05" /><circle cx="340" cy="345" r="200" fill="#f2a24b" opacity=".07" /><circle cx="340" cy="350" r="120" fill="#f5b25a" opacity=".09" /></g>
 
-      <div class="ending" id="ending">
-        <p class="fin">— fin —</p>
-        <div class="ending-actions">
-          <button class="ghost-btn" id="replayBtn">Watch again</button>
-          <a class="ghost-btn solid" href="#" id="moreBtn">[ next ]</a>
-        </div>
+          <!-- floor -->
+          <rect y="372" width="680" height="68" fill="#211712" />
+          <g stroke="#2d2019" stroke-width="1"><line x1="0" y1="390" x2="680" y2="390" /><line x1="0" y1="412" x2="680" y2="412" /><line x1="120" y1="372" x2="120" y2="390" /><line x1="300" y1="390" x2="300" y2="412" /><line x1="520" y1="372" x2="520" y2="390" /><line x1="610" y1="412" x2="610" y2="440" /><line x1="60" y1="412" x2="60" y2="440" /></g>
+
+          <!-- arched wall -->
+          <path d="M40,372 V120 Q340,-20 640,120 V372" fill="#21180f" stroke="#3a2a1d" stroke-width="6" />
+
+          <g id="shelves" aria-hidden="true"></g>
+          <g id="poemBooks"></g>
+
+          <!-- rug -->
+          <ellipse cx="340" cy="408" rx="190" ry="22" fill="#5e2a24" opacity=".85" />
+          <ellipse cx="340" cy="408" rx="170" ry="17" fill="none" stroke="#a5703e" stroke-width="1.5" opacity=".6" />
+
+          <!-- fireplace -->
+          <rect x="250" y="210" width="180" height="12" fill="#5a3a26" />
+          <rect x="244" y="204" width="192" height="8" rx="2" fill="#6b4630" />
+          <rect x="260" y="222" width="160" height="150" fill="#3e3129" />
+          <g fill="#4a3b31"><rect x="262" y="224" width="38" height="22" /><rect x="304" y="224" width="36" height="22" /><rect x="344" y="224" width="36" height="22" /><rect x="384" y="224" width="34" height="22" /><rect x="262" y="250" width="18" height="120" /><rect x="400" y="250" width="18" height="120" /></g>
+          <path d="M286,372 V282 Q340,246 394,282 V372 Z" fill="#0c0806" />
+          <rect x="296" y="352" width="88" height="8" rx="3" fill="#2a1a12" />
+          <rect x="306" y="346" width="70" height="7" rx="3" fill="#3a2418" transform="rotate(-6 340 350)" />
+          <g transform="translate(340 352)">
+            <path class="flame" d="M-30,0 C-36,-26 -16,-34 -14,-56 C-2,-40 4,-48 2,-70 C18,-50 30,-36 28,0 Z" fill="#c9521f" />
+            <path class="flame flame-b" d="M-20,0 C-24,-18 -10,-24 -8,-40 C2,-30 6,-34 6,-50 C16,-36 22,-26 20,0 Z" fill="#ec8a2c" />
+            <path class="flame" d="M-10,0 C-12,-10 -4,-16 -2,-26 C4,-18 8,-20 8,-28 C14,-18 14,-10 12,0 Z" fill="#f8cf62" />
+          </g>
+          <g id="embers" fill="#ffb347"></g>
+
+          <!-- title frame above the mantel -->
+          <rect x="270" y="120" width="140" height="74" fill="#2b1f17" stroke="#8a6a3c" stroke-width="2.5" />
+          <rect x="277" y="127" width="126" height="60" fill="#1c140f" stroke="#5a442a" stroke-width="1" />
+          <text class="room-title" x="340" y="160" text-anchor="middle">Le Poems</text>
+          <text class="room-tagline" x="340" y="178" text-anchor="middle">[ tagline ]</text>
+
+          <!-- mantel things -->
+          <rect x="258" y="190" width="6" height="14" fill="#efe2c4" /><path class="flame flame-b" d="M261,190 q-3,-6 0,-10 q3,4 0,10z" fill="#f6c95a" />
+          <rect x="416" y="186" width="6" height="18" fill="#efe2c4" /><path class="flame" d="M419,186 q-3,-6 0,-10 q3,4 0,10z" fill="#f6c95a" />
+          <rect x="380" y="194" width="22" height="10" fill="#6e2f4a" /><rect x="383" y="188" width="18" height="6" fill="#2f4a3a" />
+          <path d="M290,204 q4,-14 10,-14 q6,0 10,14z" fill="#5a6a4a" />
+
+          <!-- armchair -->
+          <g transform="translate(120 300)"><path d="M0,72 V22 Q0,0 22,0 H58 Q80,0 80,22 V72" fill="#3c2433" /><rect x="-8" y="34" width="22" height="38" rx="6" fill="#4a2c40" /><rect x="66" y="34" width="22" height="38" rx="6" fill="#4a2c40" /><rect x="10" y="44" width="60" height="18" rx="5" fill="#553349" /><rect x="0" y="72" width="4" height="8" fill="#1e140f" /><rect x="76" y="72" width="4" height="8" fill="#1e140f" /></g>
+          <!-- book stack + side table -->
+          <g transform="translate(500 330)"><rect x="0" y="34" width="40" height="8" fill="#7a2e2a" /><rect x="4" y="26" width="34" height="8" fill="#3b3f6b" /><rect x="-2" y="18" width="38" height="8" fill="#8a6a2f" /><rect x="6" y="10" width="28" height="8" fill="#2f4a3a" /><rect x="60" y="0" width="30" height="4" fill="#5a3a26" /><rect x="73" y="4" width="4" height="38" fill="#4a3424" /><rect x="64" y="40" width="22" height="3" fill="#4a3424" /></g>
+
+          <!-- tooltip for poem books -->
+          <g id="tip" class="tip" aria-hidden="true"><rect id="tipBg" height="22" rx="4" /><text id="tipText" x="9" y="15"></text></g>
+        </svg>
+        <p class="hint" id="hint">pull a book from the shelf</p>
       </div>
-    </section>
-  </main>
 
-  <!-- video-style controls -->
-  <div class="controls" id="controls" hidden>
-    <button class="ctrl" id="toggleBtn" aria-label="Pause">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="toggleIcon" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
-    </button>
-    <button class="ctrl" id="restartBtn" aria-label="Restart">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" /></svg>
-    </button>
-    <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Seek through the animation" />
-    <span class="time" id="time">0:00</span>
+      <!-- Same poems as a list: always available to screen readers, visible on narrow screens -->
+      <section class="shelf-list" id="shelf-list" aria-labelledby="shelfListTitle">
+        <h2 id="shelfListTitle">On the shelf</h2>
+        <ul id="poemList"></ul>
+        <p class="empty" id="emptyShelf" hidden>No poems on the shelf yet. Add one in <code>poems.js</code>.</p>
+      </section>
+    </main>
   </div>
+
+  <!-- THE OPEN BOOK (built when a poem is opened) -->
+  <div class="veil" id="veil" hidden></div>
+  <div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+    <div class="cover" id="cover">
+      <div class="cover-front" id="coverFront"><span class="cover-title" id="coverTitle"></span></div>
+      <div class="cover-back page page-left">
+        <svg class="art" id="art" viewBox="0 0 400 500" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="page page-right">
+      <h2 class="page-title" id="bookTitle"></h2>
+      <div class="poem-lines" id="poemLines"></div>
+      <p class="fin" id="fin">— fin —</p>
+      <div class="controls" id="controls">
+        <button class="ctrl" id="toggleBtn" type="button" aria-label="Pause poem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="toggleIcon" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+        </button>
+        <button class="ctrl" id="restartBtn" type="button" aria-label="Restart poem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" /></svg>
+        </button>
+        <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Seek through the poem" />
+        <span class="time" id="time" aria-hidden="true">0:00</span>
+      </div>
+    </div>
+    <button class="close-book" id="closeBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      Close book
+    </button>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
 
   <script type="module" src="main.js"></script>
 </body>
