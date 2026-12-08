@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Poems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Paper grain overlay -->
+  <svg class="grain" aria-hidden="true">
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" /></filter>
+    <rect width="100%" height="100%" filter="url(#noise)" />
+  </svg>
+
+  <main class="stage" id="stage">
+    <!-- SCENE 0: title card -->
+    <section class="scene intro" id="intro">
+      <p class="eyebrow">[ tagline ]</p>
+      <h1 class="title" id="title">Le Poems</h1>
+      <p class="byline">[ author ]</p>
+      <button class="play-btn" id="startBtn" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <span>Play</span>
+      </button>
+    </section>
+
+    <!-- SCENE 1: the drawing + poem -->
+    <section class="scene film" id="film" aria-live="polite">
+      <svg class="art" id="art" viewBox="0 0 800 500" aria-hidden="true">
+        <!-- PLACEHOLDER: replace this frame with your own drawing.
+             Put each set of strokes in <g class="ink" data-part="name">
+             and use that name as "draw" in main.js -->
+        <g class="ink" data-part="frame">
+          <path d="M60,40 L740,40 L740,460 L60,460 Z" class="thin" />
+          <path d="M60,40 L740,460" class="thin" />
+          <path d="M740,40 L60,460" class="thin" />
+        </g>
+        <text class="placeholder-label" x="400" y="258" text-anchor="middle">[ drawing goes here ]</text>
+      </svg>
+
+      <div class="poem" id="poem"></div>
+
+      <div class="ending" id="ending">
+        <p class="fin">— fin —</p>
+        <div class="ending-actions">
+          <button class="ghost-btn" id="replayBtn">Watch again</button>
+          <a class="ghost-btn solid" href="#" id="moreBtn">[ next ]</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- video-style controls -->
+  <div class="controls" id="controls" hidden>
+    <button class="ctrl" id="toggleBtn" aria-label="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="toggleIcon" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+    </button>
+    <button class="ctrl" id="restartBtn" aria-label="Restart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" /></svg>
+    </button>
+    <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Seek through the animation" />
+    <span class="time" id="time">0:00</span>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

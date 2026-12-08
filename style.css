@@ -1,0 +1,120 @@
+:root {
+  --paper: #f3ecdf;
+  --paper-dark: #e7dcc8;
+  --ink: #2b2622;
+  --ink-soft: #6b6157;
+  --accent: #b5543c;
+  --glow: #f2b84b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: radial-gradient(ellipse at 50% 35%, var(--paper) 0%, var(--paper-dark) 100%);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  overflow: hidden;
+}
+
+/* paper texture */
+.grain {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  opacity: 0.09; pointer-events: none; z-index: 50;
+  mix-blend-mode: multiply;
+}
+
+.stage { position: relative; height: 100vh; width: 100%; }
+
+.scene {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+/* ---------- intro ---------- */
+.eyebrow {
+  font-family: "Caveat", cursive; font-size: 1.4rem; color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+.title {
+  font-size: clamp(3.5rem, 11vw, 8rem); font-weight: 600; font-style: italic;
+  line-height: 1; margin: 0.2em 0;
+}
+.title .ch { display: inline-block; }
+.byline { font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 2.5rem; }
+
+.play-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font: inherit; font-size: 1.25rem; letter-spacing: 0.05em;
+  padding: 0.7rem 1.8rem; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  cursor: pointer; transition: background 0.25s, color 0.25s;
+}
+.play-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.play-btn:hover, .play-btn:focus-visible { background: var(--ink); color: var(--paper); }
+
+/* ---------- film ---------- */
+.film { visibility: hidden; justify-content: flex-start; padding-top: 4vh; }
+
+.art {
+  width: min(92vw, 820px); height: auto; max-height: 58vh;
+  overflow: visible;
+}
+.ink path {
+  fill: none; stroke: var(--ink); stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ink path.thin { stroke-width: 1.6; stroke: var(--ink-soft); }
+.stars circle { fill: var(--ink-soft); opacity: 0; }
+.placeholder-label { font-family: "Caveat", cursive; font-size: 28px; fill: var(--ink-soft); opacity: 0.6; }
+.window { fill: var(--glow); opacity: 0; filter: drop-shadow(0 0 8px var(--glow)); }
+
+.poem {
+  margin-top: 1.5vh; text-align: center;
+  min-height: 9rem; width: min(90vw, 720px);
+  display: grid; place-items: center;
+}
+.poem .line {
+  grid-area: 1 / 1;              /* lines stack on top of each other */
+  font-size: clamp(1.35rem, 3.2vw, 2.1rem); line-height: 1.35;
+  font-style: italic;
+}
+.poem .word { display: inline-block; opacity: 0; white-space: pre; }
+
+.ending {
+  position: absolute; bottom: 5.5rem; text-align: center; opacity: 0; pointer-events: none;
+}
+.ending.show { pointer-events: auto; }
+.fin { font-family: "Caveat", cursive; font-size: 1.8rem; color: var(--accent); margin-bottom: 1rem; }
+.ending-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+.ghost-btn {
+  font: inherit; font-size: 1.1rem; text-decoration: none;
+  padding: 0.5rem 1.3rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+}
+.ghost-btn.solid { background: var(--ink); color: var(--paper); }
+.ghost-btn:hover { opacity: 0.8; }
+
+/* ---------- controls ---------- */
+.controls {
+  position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.45rem 0.9rem; border-radius: 999px;
+  background: rgba(43, 38, 34, 0.08); backdrop-filter: blur(4px);
+  z-index: 60; opacity: 0.55; transition: opacity 0.3s;
+}
+.controls:hover, .controls:focus-within { opacity: 1; }
+.controls[hidden] { display: none; }
+.ctrl {
+  width: 2rem; height: 2rem; border: none; background: none; cursor: pointer;
+  display: grid; place-items: center; color: var(--ink);
+}
+.ctrl svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+#scrubber { width: min(40vw, 260px); accent-color: var(--accent); cursor: pointer; }
+.time { font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--ink-soft); min-width: 2.6rem; }
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
